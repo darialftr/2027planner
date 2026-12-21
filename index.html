@@ -181,6 +181,35 @@ main.dashboard{height:100dvh;overflow:hidden;padding-top:18px;padding-bottom:14p
   .dashboard .frm input[type=text]{min-width:0}
 }
 
+
+/* Recovery: keep normal vertical scrolling wherever content exceeds the screen */
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+body{touch-action:pan-x pan-y}
+.app{height:auto;min-height:100dvh}
+.side{height:100dvh}
+main{height:auto;min-height:100dvh;overflow:visible;overscroll-behavior:auto}
+main.dashboard{height:auto;min-height:100dvh;overflow:visible;padding:14px 22px 28px}
+.dashboard .cols.d3{height:auto;min-height:0}
+.dashboard .cols.d3>.box,.dashboard .c3>.box{height:auto;min-height:0;overflow:visible}
+@media (min-width:761px){
+  main.dashboard{overflow:visible}
+  .dashboard .cols.d3{min-height:calc(100dvh - 120px)}
+  .dashboard .cols.d3>.box{min-height:0}
+}
+@media (max-width:760px){
+  .app{display:flex;flex-direction:column;min-height:100dvh}
+  .side{height:auto;min-height:0;flex:none}
+  main,main.dashboard{height:auto;min-height:calc(100dvh - 54px);overflow:visible;padding:12px 12px 28px}
+  .dashboard .cols.d3{height:auto;grid-template-columns:1fr;gap:10px}
+  .dashboard .cols.d3>.box,.dashboard .c3>.box{overflow:visible;padding:13px;border-radius:18px}
+  .dashboard .cols.d3>.c3{display:grid;grid-template-columns:1fr;gap:10px}
+  .dashboard .c3>.box{flex:none}
+  .dashboard .coach,.dashboard .strk{padding:10px 12px}
+  .dashboard .top{flex-wrap:nowrap}
+  .dashboard .top h2{font-size:23px}
+  .dashboard .top h2 small{display:block;margin:0;font-size:12px}
+}
+
 </style>
 </head>
 <body>
