@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Planner Daria</title>
 <meta name="claude:search" content="A personal study and life planner in Romanian for a high-school senior preparing for a university admission in mathematics. Goals with weekly task schedules, a daily checklist, a Day Rewind with mood, stress, food and drinks, a month calendar, a photo vision board and a chat coach with daily AI tips, sleep tracking, a weekly review, a food and drink log, a focus timer and a math mistakes notebook. Soft white and pink lace design with sparkles.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
 :root{--bg:#fff8fa;--pn:#fff;--bl:#fde8ee;--rose:#f4b6c8;--deep:#d9708f;--ink:#4a2f38;--mut:#9a7f88;--line:#f6dbe3;--gold:#e9c98d;--sh:0 6px 22px rgba(217,112,143,.1);color-scheme:light}
@@ -118,119 +118,6 @@ main{margin:0 auto}
 @media (min-width:761px) and (max-width:1099px){.cols.d3{grid-template-columns:1fr 1fr}.cols.d3>.c3{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:auto}}
 .cols.d3>.box>.btn,.c3>.box>.btn{align-self:flex-start;margin-bottom:6px}
 .cols.d3>.box>form.frm:last-child{border-top:1px solid var(--line);margin-top:auto}
-
-/* App-like viewport: no page rubber-banding or accidental zoom */
-html,body{width:100%;height:100%;overscroll-behavior:none}
-body{overflow:hidden;touch-action:pan-x pan-y}
-.app{height:100dvh;min-height:0}
-.side{height:100dvh}
-main{height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-main.dashboard{height:100dvh;overflow:hidden;padding-top:18px;padding-bottom:14px}
-.dashboard .top{margin-bottom:10px}
-.dashboard .top h2{font-size:30px}
-.dashboard .cols.d3{height:calc(100dvh - 105px);min-height:0;gap:12px}
-.dashboard .cols.d3>.box,.dashboard .c3>.box{min-height:0;overflow:hidden;padding:14px;border-radius:20px}
-.dashboard .cols.d3>.box h3,.dashboard .c3>.box h3{font-size:20px;margin-bottom:6px}
-.dashboard .strk{padding:10px 16px;margin-bottom:8px}
-.dashboard .coach{padding:10px 12px;margin-bottom:8px}
-.dashboard .hello{margin-bottom:8px}
-.dashboard .part{font-size:17px;margin:8px 0 2px}
-.dashboard .tl{padding:5px 7px;gap:7px}
-.dashboard .row{padding:4px 0}
-.dashboard .frm{gap:6px;margin-top:7px}
-.dashboard input[type=text],.dashboard input[type=time],.dashboard textarea{padding:7px 9px}
-.dashboard .f{margin-bottom:7px}
-.dashboard .chips{gap:4px}
-.dashboard .chip{padding:5px 6px;min-width:32px}
-.dashboard .st{gap:2px}
-.dashboard .st .chip{padding:5px 0}
-.dashboard .cups button{height:21px}
-.dashboard .sn2{font-size:42px}
-@media (min-width:761px) and (max-width:1099px){
-  main.dashboard{padding:12px}
-  .dashboard .cols.d3{height:calc(100dvh - 90px);grid-template-columns:1fr 1fr}
-  .dashboard .cols.d3>.c3{grid-column:auto;display:flex;flex-direction:column;grid-template-columns:none;grid-template-rows:none;gap:10px}
-  .dashboard .cols.d3>.c3>.box{flex:1}
-}
-@media (max-width:760px){
-  .app{display:flex;flex-direction:column}
-  .side{height:auto;min-height:0;flex:none}
-  main.dashboard{height:calc(100dvh - 54px);padding:8px;overflow:hidden}
-  .dashboard .top{margin-bottom:6px}
-  .dashboard .top h2{font-size:24px}
-  .dashboard .top h2 small{font-size:12px}
-  .dashboard .cols.d3{height:calc(100% - 58px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
-  .dashboard .cols.d3>.box,.dashboard .c3>.box{padding:8px;border-radius:15px}
-  .dashboard .cols.d3>.c3{display:flex;flex-direction:column;gap:7px;min-height:0}
-  .dashboard .c3>.box{flex:1}
-  .dashboard .strk{padding:7px 9px}
-  .dashboard .sn{font-size:20px}
-  .dashboard .coach{padding:7px;margin-bottom:6px;gap:7px}
-  .dashboard .av{width:28px;height:28px}
-  .dashboard .tl{padding:3px 0;gap:4px}
-  .dashboard .tm{width:40px;font-size:11px}
-  .dashboard .tl small{font-size:10px}
-  .dashboard .part{font-size:15px;margin:5px 0 0}
-  .dashboard .row{padding:3px 0;gap:5px}
-  .dashboard .row span,.dashboard .tb{font-size:12px}
-  .dashboard input[type=checkbox]{width:17px;height:17px}
-  .dashboard .btn{padding:6px 9px;font-size:12px}
-  .dashboard .chip{font-size:10px;padding:4px 3px;min-width:0}
-  .dashboard .f>span{font-size:11px}
-  .dashboard .sn2{font-size:34px}
-  .dashboard .frm input[type=text]{min-width:0}
-}
-
-
-
-/* Tablet + laptop layout: keep the dashboard inside the viewport */
-@media (min-width:761px){
-  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-  .app{height:100dvh;min-height:0}
-  .side{height:100dvh;min-height:0}
-  main{height:100dvh;min-height:0;overflow-y:auto}
-  main.dashboard{height:100dvh;min-height:0;overflow:hidden;padding:14px 22px}
-  .dashboard .cols.d3{height:calc(100dvh - 105px);min-height:0}
-  .dashboard .cols.d3>.box,.dashboard .c3>.box{min-height:0;overflow-y:auto}
-}
-@media (min-width:761px) and (max-width:1099px){
-  main.dashboard{padding:12px 16px}
-  .dashboard .cols.d3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;height:calc(100dvh - 95px)}
-  .dashboard .cols.d3>.c3{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px}
-  .dashboard .cols.d3>.box,.dashboard .c3>.box{padding:12px}
-}
-@media (min-width:1100px){
-  .dashboard .cols.d3{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
-}
-
-/* Recovery: keep normal vertical scrolling wherever content exceeds the screen */
-html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
-body{touch-action:pan-x pan-y}
-.app{height:auto;min-height:100dvh}
-.side{height:100dvh}
-main{height:auto;min-height:100dvh;overflow:visible;overscroll-behavior:auto}
-main.dashboard{height:auto;min-height:100dvh;overflow:visible;padding:14px 22px 28px}
-.dashboard .cols.d3{height:auto;min-height:0}
-.dashboard .cols.d3>.box,.dashboard .c3>.box{height:auto;min-height:0;overflow:visible}
-@media (min-width:761px){
-  main.dashboard{overflow:visible}
-  .dashboard .cols.d3{min-height:calc(100dvh - 120px)}
-  .dashboard .cols.d3>.box{min-height:0}
-}
-@media (max-width:760px){
-  .app{display:flex;flex-direction:column;min-height:100dvh}
-  .side{height:auto;min-height:0;flex:none}
-  main,main.dashboard{height:auto;min-height:calc(100dvh - 54px);overflow:visible;padding:12px 12px 28px}
-  .dashboard .cols.d3{height:auto;grid-template-columns:1fr;gap:10px}
-  .dashboard .cols.d3>.box,.dashboard .c3>.box{overflow:visible;padding:13px;border-radius:18px}
-  .dashboard .cols.d3>.c3{display:grid;grid-template-columns:1fr;gap:10px}
-  .dashboard .c3>.box{flex:none}
-  .dashboard .coach,.dashboard .strk{padding:10px 12px}
-  .dashboard .top{flex-wrap:nowrap}
-  .dashboard .top h2{font-size:23px}
-  .dashboard .top h2 small{display:block;margin:0;font-size:12px}
-}
-
 </style>
 </head>
 <body>
