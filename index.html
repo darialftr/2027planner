@@ -139,16 +139,35 @@ var now=new Date(),today=key(now),cur=today,cm=new Date(now.getFullYear(),now.ge
 var S={goals:[],done:{},extra:{},days:{}},VB=[];
 try{var r1=localStorage.getItem("daria2027");if(r1)S=Object.assign(S,JSON.parse(r1));var r2=localStorage.getItem("daria_vb");if(r2)VB=JSON.parse(r2)}catch(e){}
 function save(){try{localStorage.setItem("daria2027",JSON.stringify(S))}catch(e){}}
-var chat=S.chat||[],busy=false,sm=null;
+var chat=S.chat||[],busy=false;\nvar COACH_API_URL=""; // Se completează după publicarea Worker-ului Cloudflare.
 var SYS="Ești coach-ul de studiu și de organizare al Dariei, elevă în clasa a 12-a, care se pregătește pentru concursul Mate-Info UB și pentru admiterea la Matematică la Universitatea din București. Vorbește în română, cald, direct și concret, în mesaje scurte (maxim 6-8 propoziții), fără markdown. O ajuți cu organizarea timpului, motivația, stresul, somnul, concentrarea și cu probleme de matematică explicate pas cu pas. Dă 1-3 pași mici de făcut, nu liste lungi. Nu da diagnostice medicale. Dacă pare într-o criză serioasă sau vorbește despre a-și face rău, răspunde cu grijă și încurajeaz-o să vorbească acum cu un adult de încredere sau să sune la 112 dacă e în pericol. Când Daria îți cere să planifici ceva sau când propui un plan concret, adaugă fiecare task cu unealta adauga_task (data exactă, ora dacă o știi) și confirmă scurt ce ai adăugat. Context: ";
 function ctx(){var ss=0,sn=0;weekOf(today).forEach(function(k){var s=g(k).stress;if(s){ss+=s;sn++}});var c=cnt(today);return"Data de azi: "+today+" ("+WDN[wdi(today)]+"). Obiectivele ei: "+(S.goals.map(function(x){return x.n}).join("; ")||"niciunul încă")+". Azi are "+c[1]+" taskuri, "+c[0]+" făcute. Stres mediu săptămâna asta: "+(sn?(ss/sn).toFixed(1)+"/10":"necunoscut")+"."}
-var TOOLS=[{name:"adauga_task",description:"Adaugă un task în planner pentru o zi anume. date este în format YYYY-MM-DD, time în format HH:MM sau gol.",inputSchema:{type:"object",properties:{title:{type:"string"},date:{type:"string"},time:{type:"string"}},required:["title","date"]},execute:async function(i){var k=/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:today;(S.extra[k]=S.extra[k]||[]).push({id:uid(),t:String(i.title||"").slice(0,90),tm:/^\d{2}:\d{2}$/.test(i.time||"")?i.time:""});save();return"adăugat pe "+k}}];
+var TOOLS=[{name:"adauga_task",description:"Adaugă un task în planner pentru o zi anume. date este în format YYYY-MM-DD, time în format HH:MM sau gol.",inputSchema:{type:"object",properties:{title:{type:"string"},date:{type:"string"},time:{type:"string"}},required:["title","date"]},execute:async function(i){var k=/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:today;(S.extra[k]=S.extra[k]||[]).push({id:uid(),t:String(i.title||"").slice(0,90),tm:/^\d{async function callCoach(history,mode){
+if(!COACH_API_URL)throw new Error("Coach-ul mai are nevoie de conectare.");
+var response=await fetch(COACH_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system:SYS,context:ctx(),history:history,mode:mode||"chat"})});
+var data={};try{data=await response.json()}catch(e){}
+if(!response.ok)throw new Error(data.error||"Serviciul AI nu a putut răspunde.");
+return data}
+function addCoachTasks(tasks){
+var added=[];
+(tasks||[]).forEach(function(t){
+if(!t||!t.title||!/^\d{4}-\d{2}-\d{2}$/.test(t.date||""))return;
+(S.extra[t.date]=S.extra[t.date]||[]).push({id:uid(),t:String(t.title).slice(0,90),tm:/^\d{2}:\d{2}$/.test(t.time||"")?t.time:""});
+added.push(t.title+" ("+t.date+")");
+});
+if(added.length)save();
+return added;
+}
 async function ask(t){if(busy)return;t=String(t).trim();if(!t)return;var a={role:"assistant",content:""};chat.push({role:"user",content:t},a);busy=true;render();
-try{if(!sm&&window.claude&&claude.use)sm=await claude.use("sample");
-if(!sm){a.content="Indisponibil aici."}
-else{var h=chat.slice(0,-1).slice(-12);while(h.length&&h[0].role!=="user")h.shift();h=h.map(function(x){return{role:x.role,content:x.content}});h[0].content=SYS+ctx()+"\n\n"+h[0].content;
-var r=await sm(h,{cache:false,tools:TOOLS,onText:function(o){a.content=o.text;var el=document.getElementById("lastmsg");if(el){el.textContent=o.text;var c=document.getElementById("chat");c.scrollTop=c.scrollHeight}}});a.content=r.text}}
-catch(e){a.content=e&&e.code==="not_granted"?"Acces refuzat.":e&&e.code==="rate_limited"?"Limită atinsă, încearcă mai târziu.":"N-a mers, încearcă din nou."}
+try{
+var h=chat.slice(0,-1).slice(-12);while(h.length&&h[0].role!=="user")h.shift();
+h=h.map(function(x){return{role:x.role,content:x.content}});
+var r=await callCoach(h,"chat");
+var added=addCoachTasks(r.tasks);
+a.content=String(r.message||"");
+if(added.length)a.content+="\n\nAm adăugat în planner: "+added.join("; ")+".";
+if(!a.content)a.content="Nu am primit un răspuns. Încearcă din nou.";
+}catch(e){a.content=e.message==="Coach-ul mai are nevoie de conectare."?"Coach-ul mai are nevoie de conectare. Urmează pașii din fișierul SETUP-COACH.md.":e.message||"N-a mers, încearcă din nou."}
 busy=false;S.chat=chat.filter(function(x){return x.content}).slice(-30);chat=S.chat;save();render()}
 function vCoach(){var m=chat.map(function(x,i){var last=i===chat.length-1;return'<div class="msg '+(x.role==="user"?"me":"ai")+'"'+(last?' id="lastmsg"':"")+'>'+esc(x.content||(busy&&last?"…":""))+'</div>'}).join("");
 var sg=["Nu reușesc să mă concentrez","Cum îmi organizez săptămâna?","Sunt stresată din cauza admiterii","Explică-mi pas cu pas o problemă de algebră"].map(function(s){return'<button class="btn" data-act="ask" data-v="'+esc(s)+'">'+esc(s)+'</button>'}).join("");
@@ -170,10 +189,11 @@ return'<div class="part">'+p+'</div>'+it.map(function(t){var on=dd.indexOf(t.id)
 function hero(){var h=now.getHours(),gr=h<5?"Noapte bună":h<12?"Bună dimineața":h<18?"Bună ziua":"Bună seara",s=streak();
 return(cur===today?'<div class="hello"><h3>'+gr+', Daria ♡</h3><small>'+lbl(today,{weekday:"long",day:"numeric",month:"long"})+'</small></div>':"")+'<div class="strk"><div><small>Serie</small><div class="sn">'+(s?s+(s===1?" zi":" zile")+" la rând":"Începe azi")+'</div></div><button class="btn" data-act="rev">Review today ✦</button></div><div class="coach"><div class="av">✦</div><div style="flex:1"><b style="font-weight:500">Coach-ul tău</b><div>'+(nudge?esc(nudge):"")+'</div><div class="sw" style="margin-top:8px;flex-wrap:wrap"><button class="btn" data-act="nudge"'+(nb?" disabled":"")+'>'+(nudge&&!nb?"Alt sfat":"Cere un sfat")+'</button><button class="btn" data-act="goc">Vorbește cu coach-ul</button></div></div></div>'}
 async function getNudge(){if(nb)return;nb=true;nudge="…";render();
-try{if(!sm&&window.claude&&claude.use)sm=await claude.use("sample");
-if(!sm)nudge="Indisponibil aici.";
-else{var l=tasksOf(cur),dd=S.done[cur]||[],d=g(cur);var p="Ești coach-ul Dariei, elevă în clasa a 12-a care se pregătește pentru admiterea la Matematică. Ora acum: "+hm()+". Taskurile ei de azi: "+(l.map(function(t){return(t.tm||"oricând")+" "+t.t+(dd.indexOf(t.id)>-1?" (făcut)":"")}).join("; ")||"niciunul")+". Stres: "+(d.stress||"necompletat")+", stare: "+(d.mood||"necompletat")+". Scrie în română, cald, maxim 2 propoziții, fără markdown, un sfat concret pentru restul zilei (ce să facă acum sau ce task să mute pe altă oră).";
-var r=await sm(p,{cache:false});nudge=r.text}}catch(e){nudge="N-a mers, încearcă din nou."}
+try{
+var l=tasksOf(cur),dd=S.done[cur]||[],d=g(cur);
+var p="Ora acum: "+hm()+". Taskurile ei de azi: "+(l.map(function(t){return(t.tm||"oricând")+" "+t.t+(dd.indexOf(t.id)>-1?" (făcut)":"")}).join("; ")||"niciunul")+". Stres: "+(d.stress||"necompletat")+", stare: "+(d.mood||"necompletat")+". Dă un singur sfat concret pentru restul zilei, în maximum două propoziții.";
+var r=await callCoach([{role:"user",content:p}],"nudge");nudge=String(r.message||"Începe cu cel mai mic pas pe care îl poți face acum.");
+}catch(e){nudge=e.message==="Coach-ul mai are nevoie de conectare."?"Coach-ul mai are nevoie de conectare. Urmează pașii din SETUP-COACH.md.":e.message||"N-a mers, încearcă din nou."}
 nb=false;render()}
 var fmeal="";
 function defMeal(){var h=new Date().getHours();return h<10?"Mic dejun":h<15?"Prânz":h<18?"Gustare":"Cină"}
