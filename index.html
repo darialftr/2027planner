@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Planner Daria</title>
+<meta name="claude:search" content="A personal study and life planner in Romanian for a high-school senior preparing for a university admission in mathematics. Goals with weekly task schedules, a daily checklist, a Day Rewind with mood, stress, food and drinks, a month calendar, a photo vision board and a chat coach with daily AI tips, sleep tracking, a weekly review, a food and drink log, a focus timer and a math mistakes notebook. Soft white and pink lace design with sparkles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#fff8fa;--pn:#fff;--bl:#fde8ee;--rose:#f4b6c8;--deep:#d9708f;--ink:#4a2f38;--mut:#9a7f88;--line:#f6dbe3;--gold:#e9c98d;--sh:0 6px 22px rgba(217,112,143,.1);color-scheme:light}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:400 15px/1.45 Jost,system-ui,sans-serif;background:radial-gradient(circle,var(--gold) 0.8px,transparent 1.4px) 0 0/58px 58px,radial-gradient(circle,var(--rose) 0.8px,transparent 1.4px) 29px 29px/58px 58px,var(--bg);background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:24px 14px;background:var(--pn);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side h1{font-size:30px;font-style:italic;text-align:center;color:var(--deep);margin-bottom:2px}
+.lace{height:12px;margin:0 -14px 14px;background:radial-gradient(circle at 8px -2px,transparent 6.5px,var(--rose) 7px,var(--rose) 8.5px,transparent 9px) 0 0/16px 12px repeat-x}
+.side button{text-align:left;background:none;border:0;border-radius:14px;padding:10px 14px;color:var(--mut)}
+.side button[aria-current=page]{background:var(--bl);color:var(--deep);font-weight:500}
+.cd{margin-top:auto;font-size:13px;color:var(--mut);text-align:center}
+main{padding:26px 30px 60px;max-width:1240px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{font-size:34px}
+.top h2 small{font:400 15px Jost,sans-serif;color:var(--mut);margin-left:6px}
+.sw{display:flex;gap:6px}
+.btn{background:var(--pn);border:1px solid var(--line);border-radius:99px;padding:8px 16px;display:inline-block}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.box{background:var(--pn);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.box h3{font-size:23px;margin-bottom:10px}
+.mut,small{color:var(--mut)}
+.gh{display:flex;align-items:center;gap:8px;font-weight:500;margin:14px 0 2px}
+.gh i{width:10px;height:10px;border-radius:50%}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.row span{flex:1}
+.dn{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--deep)}
+.x{background:none;border:0;color:var(--mut);padding:2px 7px}
+.bar{height:8px;background:var(--bl);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--deep));border-radius:9px}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+textarea{min-height:100px;resize:vertical}
+.frm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.frm input[type=text]{flex:1;min-width:140px;width:auto}
+.frm input[type=date]{width:auto}
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-width:40px;padding:8px 6px;border-radius:99px;border:1px solid var(--line);background:none;font-size:13px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.st{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.st .chip{min-width:0;padding:8px 0}
+.cups{display:flex;gap:5px}
+.cups button{flex:1;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--bl)}
+.cups button.on{background:#9ec9e8;border-color:#9ec9e8}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal>b{text-align:center;color:var(--mut);font-weight:400;font-size:13px}
+.cell{min-height:88px;text-align:left;background:var(--pn);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:2px;position:relative}
+.cell.now{border:2px solid var(--deep)}
+.cell small{font-size:12px}
+.md{position:absolute;right:9px;top:10px;width:11px;height:11px;border-radius:50%}
+.goal{padding:16px 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border-top:0}
+.mas{columns:3 200px;column-gap:12px}
+.ph{position:relative;break-inside:avoid;margin-bottom:12px}
+.ph img{width:100%;display:block;border-radius:18px;cursor:zoom-in;border:3px solid var(--pn);box-shadow:var(--sh)}
+.ph .x{position:absolute;right:8px;top:8px;background:var(--pn);border-radius:50%;width:28px;height:28px;padding:0}
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ov{position:fixed;inset:0;background:rgba(50,22,34,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);z-index:9;color:#fff}
+.ov img{max-width:92vw;max-height:66vh;border-radius:20px;border:4px solid #fff}
+.ov p{font:italic 600 26px "Cormorant Garamond",Georgia,serif;margin:0;text-align:center}
+.chat{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.msg{padding:10px 14px;border-radius:18px;max-width:86%;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--deep);color:#fff}
+.msg.ai{background:var(--bl)}
+.sg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.hello{margin-bottom:12px}
+.hello h3{font-size:32px;font-style:italic}
+.strk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-radius:24px;background:linear-gradient(110deg,#f7c6d4,#e8789a);color:#fff;margin-bottom:14px;box-shadow:var(--sh)}
+.strk small{color:#ffffffcc}
+.sn{font:600 26px "Cormorant Garamond",Georgia,serif}
+.strk .btn{background:#fff;color:var(--deep);border-color:#fff}
+.coach{display:flex;gap:12px;padding:16px;border-radius:24px;background:var(--bl);border:1px solid var(--line);margin-bottom:14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--rose));display:grid;place-items:center;color:var(--deep);flex:none}
+.part{font:italic 600 20px "Cormorant Garamond",Georgia,serif;color:var(--deep);margin:16px 0 4px}
+.tl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;margin:4px 0}
+.tl.next{background:var(--bl);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.tm{width:58px;color:var(--mut);font-size:14px}
+.pt{width:10px;height:10px;border-radius:50%;flex:none}
+.tb{flex:1}
+.nxt{background:var(--deep);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px}
+.frm input[type=time]{width:auto}
+input,textarea{font-size:16px}
+.sn2{font:600 54px "Cormorant Garamond",Georgia,serif;color:var(--deep);line-height:1}
+@media (pointer:coarse){button,.btn{touch-action:manipulation}.btn{padding:11px 18px}.chip{padding:11px 8px}.side button{padding:13px 14px}input[type=checkbox]{width:24px;height:24px}.row{padding:10px 0}.x{padding:8px 12px}input[type=text],input[type=date],input[type=time],textarea{padding:13px 15px}}
+@media (min-width:1100px){.cols.d3{grid-template-columns:1.2fr 1fr 1fr;align-items:stretch}.cols.d3>.box{display:flex;flex-direction:column}.cols.d3>.box>.frm{margin-top:auto;padding-top:12px}.cols.d3>div:last-child{display:grid;grid-template-rows:auto 1fr}#rewind>label{flex:1;display:flex;flex-direction:column}#rewind textarea{flex:1;min-height:100px}}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.gl .goal{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--bg)}
+.up{display:grid;place-items:center;min-height:300px;border:2px dashed var(--rose);border-radius:26px;color:var(--deep);font:italic 600 28px "Cormorant Garamond",Georgia,serif;cursor:pointer;background:var(--pn)}
+.rv3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rv3 textarea{min-height:200px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.side h1,.cd,.lace{display:none}.side button{white-space:nowrap}main{padding:16px}.cell{min-height:58px}.cell small{display:none}.cell small:first-of-type{display:block}.top h2{font-size:28px}}
+main{margin:0 auto}
+.cols.d3{align-items:stretch}
+.c3{display:grid;gap:18px;grid-template-rows:auto 1fr}
+.cols.d3>.box,.c3>.box{display:flex;flex-direction:column}
+.cols.d3>.box>label.f:last-child{flex:1;display:flex;flex-direction:column}
+.cols.d3>.box>label.f:last-child textarea{flex:1}
+.cols.d3>.box>form.frm:last-child{margin-top:auto;padding-top:12px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:46vh;border:2px dashed var(--rose);border-radius:28px;background:var(--bl);color:var(--deep);cursor:pointer;font-size:18px}
+.drop span{font:600 64px/1 "Cormorant Garamond",Georgia,serif}
+@media (min-width:761px) and (max-width:1099px){.cols.d3{grid-template-columns:1fr 1fr}.cols.d3>.c3{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+.cols.d3>.box>.btn,.c3>.box>.btn{align-self:flex-start;margin-bottom:6px}
+.cols.d3>.box>form.frm:last-child{border-top:1px solid var(--line);margin-top:auto}
+</style>
+</head>
+<body>
+<div class="app"><nav class="side" id="nav" aria-label="Secțiuni"></nav><main id="main"></main></div>
+<div id="ov"></div>
+<script>
+var VIEWS=["Azi","Calendar","Obiective","Vision board","Greșeli","Review","Coach"];
+var MOODS=["Epuizată","Down","Ok","Bine","Fericită"],MC=["#c9a0dc","#9ec1e8","#f2d49b","#f4b6c8","#e8789a"],COLS=["#e8789a","#c9a0dc","#9ec1e8","#e9c98d","#8fd0b4"];
+var WD=["L","M","M","J","V","S","D"],WDN=["Luni","Marți","Miercuri","Joi","Vineri","Sâmbătă","Duminică"];
+var AFF=["Ești mai aproape decât ieri.","Un exercițiu rezolvat contează.","Nu trebuie să fie perfect, trebuie să fie făcut.","Viitoarea ta tu îți mulțumește.","Încet e tot progres.","Ai mai trecut prin zile grele și ai mers mai departe.","Ești capabilă de lucruri mari.","Respiră. Faci destul."];
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fk(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function shift(k,n){var d=fk(k);d.setDate(d.getDate()+n);return key(d)}
+function wdi(k){return(fk(k).getDay()+6)%7}
+function weekOf(k){return[0,1,2,3,4,5,6].map(function(i){return shift(k,i-wdi(k))})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var now=new Date(),today=key(now),cur=today,cm=new Date(now.getFullYear(),now.getMonth(),1),view="Azi",ovI=-1,ovQ="",vbMsg="";
+var S={goals:[],done:{},extra:{},days:{}},VB=[];
+try{var r1=localStorage.getItem("daria2027");if(r1)S=Object.assign(S,JSON.parse(r1));var r2=localStorage.getItem("daria_vb");if(r2)VB=JSON.parse(r2)}catch(e){}
+function save(){try{localStorage.setItem("daria2027",JSON.stringify(S))}catch(e){}}
+var chat=S.chat||[],busy=false,sm=null;
+var SYS="Ești coach-ul de studiu și de organizare al Dariei, elevă în clasa a 12-a, care se pregătește pentru concursul Mate-Info UB și pentru admiterea la Matematică la Universitatea din București. Vorbește în română, cald, direct și concret, în mesaje scurte (maxim 6-8 propoziții), fără markdown. O ajuți cu organizarea timpului, motivația, stresul, somnul, concentrarea și cu probleme de matematică explicate pas cu pas. Dă 1-3 pași mici de făcut, nu liste lungi. Nu da diagnostice medicale. Dacă pare într-o criză serioasă sau vorbește despre a-și face rău, răspunde cu grijă și încurajeaz-o să vorbească acum cu un adult de încredere sau să sune la 112 dacă e în pericol. Când Daria îți cere să planifici ceva sau când propui un plan concret, adaugă fiecare task cu unealta adauga_task (data exactă, ora dacă o știi) și confirmă scurt ce ai adăugat. Context: ";
+function ctx(){var ss=0,sn=0;weekOf(today).forEach(function(k){var s=g(k).stress;if(s){ss+=s;sn++}});var c=cnt(today);return"Data de azi: "+today+" ("+WDN[wdi(today)]+"). Obiectivele ei: "+(S.goals.map(function(x){return x.n}).join("; ")||"niciunul încă")+". Azi are "+c[1]+" taskuri, "+c[0]+" făcute. Stres mediu săptămâna asta: "+(sn?(ss/sn).toFixed(1)+"/10":"necunoscut")+"."}
+var TOOLS=[{name:"adauga_task",description:"Adaugă un task în planner pentru o zi anume. date este în format YYYY-MM-DD, time în format HH:MM sau gol.",inputSchema:{type:"object",properties:{title:{type:"string"},date:{type:"string"},time:{type:"string"}},required:["title","date"]},execute:async function(i){var k=/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:today;(S.extra[k]=S.extra[k]||[]).push({id:uid(),t:String(i.title||"").slice(0,90),tm:/^\d{2}:\d{2}$/.test(i.time||"")?i.time:""});save();return"adăugat pe "+k}}];
+async function ask(t){if(busy)return;t=String(t).trim();if(!t)return;var a={role:"assistant",content:""};chat.push({role:"user",content:t},a);busy=true;render();
+try{if(!sm&&window.claude&&claude.use)sm=await claude.use("sample");
+if(!sm){a.content="Indisponibil aici."}
+else{var h=chat.slice(0,-1).slice(-12);while(h.length&&h[0].role!=="user")h.shift();h=h.map(function(x){return{role:x.role,content:x.content}});h[0].content=SYS+ctx()+"\n\n"+h[0].content;
+var r=await sm(h,{cache:false,tools:TOOLS,onText:function(o){a.content=o.text;var el=document.getElementById("lastmsg");if(el){el.textContent=o.text;var c=document.getElementById("chat");c.scrollTop=c.scrollHeight}}});a.content=r.text}}
+catch(e){a.content=e&&e.code==="not_granted"?"Acces refuzat.":e&&e.code==="rate_limited"?"Limită atinsă, încearcă mai târziu.":"N-a mers, încearcă din nou."}
+busy=false;S.chat=chat.filter(function(x){return x.content}).slice(-30);chat=S.chat;save();render()}
+function vCoach(){var m=chat.map(function(x,i){var last=i===chat.length-1;return'<div class="msg '+(x.role==="user"?"me":"ai")+'"'+(last?' id="lastmsg"':"")+'>'+esc(x.content||(busy&&last?"…":""))+'</div>'}).join("");
+var sg=["Nu reușesc să mă concentrez","Cum îmi organizez săptămâna?","Sunt stresată din cauza admiterii","Explică-mi pas cu pas o problemă de algebră"].map(function(s){return'<button class="btn" data-act="ask" data-v="'+esc(s)+'">'+esc(s)+'</button>'}).join("");
+return'<div class="box"><h3>Coach ♡</h3>'+(chat.length?'<div class="chat" id="chat">'+m+'</div>':' <div class="sg">'+sg+'</div>')+'<form class="frm" data-form="chat"><input type="text" name="n" placeholder="Mesaj" maxlength="500" aria-label="Mesaj" '+(busy?"disabled":"")+'><button class="btn pri" '+(busy?"disabled":"")+'>Trimite</button></form> '+(chat.length?' <button class="x" data-act="cclr">Șterge conversația</button>':"")+'</div>'}
+function saveVb(){try{localStorage.setItem("daria_vb",JSON.stringify(VB));vbMsg=""}catch(e){vbMsg="Nu mai e loc pentru poze. Șterge câteva.";VB.pop()}}
+function g(k){return S.days[k]||{}}
+function D(k){return S.days[k]||(S.days[k]={})}
+function lbl(k,o){return fk(k).toLocaleDateString("ro-RO",o)}
+function tasksOf(k){var w=wdi(k),r=[];S.goals.forEach(function(go,i){if(go.days.indexOf(w)>-1)go.tasks.forEach(function(t){r.push({id:t.id,t:t.t,tm:t.tm||"",g:go.n,c:COLS[i%5]})})});(S.extra[k]||[]).forEach(function(e){r.push({id:e.id,t:e.t,tm:e.tm||"",g:"Extra",c:"var(--mut)",x:1})});return r}
+function cnt(k){var l=tasksOf(k),d=S.done[k]||[];return[l.filter(function(t){return d.indexOf(t.id)>-1}).length,l.length]}
+var nudge="",nb=false;
+function hm(){var d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function partOf(tm){if(!tm)return"Oricând";var h=+tm.slice(0,2);return h<12?"Dimineața":h<17?"După-amiaza":"Seara"}
+function streak(){var s=0,k=today,c=cnt(k);if(!(c[1]&&c[0]===c[1]))k=shift(k,-1);for(var i=0;i<400;i++){c=cnt(k);if(c[1]&&c[0]===c[1]){s++;k=shift(k,-1)}else break}return s}
+function tlist(l,dd,k){if(!l.length)return'<p class="mut">Nimic planificat.</p>';
+var nx=k===today?l.filter(function(t){return t.tm&&dd.indexOf(t.id)<0&&t.tm>=hm()}).sort(function(a,b){return a.tm.localeCompare(b.tm)})[0]:null;
+return["Dimineața","După-amiaza","Seara","Oricând"].map(function(p){var it=l.filter(function(t){return partOf(t.tm)===p}).sort(function(a,b){return(a.tm||"99").localeCompare(b.tm||"99")});if(!it.length)return"";
+return'<div class="part">'+p+'</div>'+it.map(function(t){var on=dd.indexOf(t.id)>-1,isn=nx&&nx.id===t.id;return'<div class="tl'+(isn?" next":"")+'"><span class="tm">'+(t.tm||"oricând")+'</span><i class="pt" style="background:'+t.c+'"></i><div class="tb"><div class="'+(on?"dn":"")+'">'+esc(t.t)+'</div><small>'+esc(t.g)+'</small>'+(isn?' <span class="nxt">Următorul</span>':"")+'</div><input type="checkbox" data-act="tk" data-id="'+t.id+'" '+(on?"checked":"")+' aria-label="Bifează">'+(t.x?'<button class="x" data-act="dx" data-id="'+t.id+'" aria-label="Șterge">✕</button>':"")+'</div>'}).join("")}).join("")}
+function hero(){var h=now.getHours(),gr=h<5?"Noapte bună":h<12?"Bună dimineața":h<18?"Bună ziua":"Bună seara",s=streak();
+return(cur===today?'<div class="hello"><h3>'+gr+', Daria ♡</h3><small>'+lbl(today,{weekday:"long",day:"numeric",month:"long"})+'</small></div>':"")+'<div class="strk"><div><small>Serie</small><div class="sn">'+(s?s+(s===1?" zi":" zile")+" la rând":"Începe azi")+'</div></div><button class="btn" data-act="rev">Review today ✦</button></div><div class="coach"><div class="av">✦</div><div style="flex:1"><b style="font-weight:500">Coach-ul tău</b><div>'+(nudge?esc(nudge):"")+'</div><div class="sw" style="margin-top:8px;flex-wrap:wrap"><button class="btn" data-act="nudge"'+(nb?" disabled":"")+'>'+(nudge&&!nb?"Alt sfat":"Cere un sfat")+'</button><button class="btn" data-act="goc">Vorbește cu coach-ul</button></div></div></div>'}
+async function getNudge(){if(nb)return;nb=true;nudge="…";render();
+try{if(!sm&&window.claude&&claude.use)sm=await claude.use("sample");
+if(!sm)nudge="Indisponibil aici.";
+else{var l=tasksOf(cur),dd=S.done[cur]||[],d=g(cur);var p="Ești coach-ul Dariei, elevă în clasa a 12-a care se pregătește pentru admiterea la Matematică. Ora acum: "+hm()+". Taskurile ei de azi: "+(l.map(function(t){return(t.tm||"oricând")+" "+t.t+(dd.indexOf(t.id)>-1?" (făcut)":"")}).join("; ")||"niciunul")+". Stres: "+(d.stress||"necompletat")+", stare: "+(d.mood||"necompletat")+". Scrie în română, cald, maxim 2 propoziții, fără markdown, un sfat concret pentru restul zilei (ce să facă acum sau ce task să mute pe altă oră).";
+var r=await sm(p,{cache:false});nudge=r.text}}catch(e){nudge="N-a mers, încearcă din nou."}
+nb=false;render()}
+var fmeal="";
+function defMeal(){var h=new Date().getHours();return h<10?"Mic dejun":h<15?"Prânz":h<18?"Gustare":"Cină"}
+function migF(k){var d=g(k);if(d.food||!(d.mic||d.pranz||d.cina||d.gust||d.bauturi))return;var f=[];[["mic","Mic dejun"],["pranz","Prânz"],["cina","Cină"],["gust","Gustare"],["bauturi","Băutură"]].forEach(function(p){if(d[p[0]])f.push({id:uid(),m:p[1],t:d[p[0]]})});D(k).food=f}
+function foodBox(d){if(!fmeal)fmeal=defMeal();var f=d.food||[];
+return'<div class="box"><h3>Mâncare și băuturi</h3> <div class="chips" style="margin-bottom:10px">'+["Mic dejun","Prânz","Cină","Gustare","Băutură"].map(function(m){return'<button class="chip" data-act="fm" data-v="'+m+'" aria-pressed="'+(fmeal===m)+'">'+m+'</button>'}).join("")+'</div><form class="frm" data-form="food" style="margin:0 0 8px"><input type="text" name="n" placeholder="Ce ai mâncat sau băut" required maxlength="80" aria-label="Ce ai mâncat sau băut"><button class="btn pri">Adaugă</button></form>'+(f.length?f.map(function(x){return'<div class="row"><small style="width:78px">'+esc(x.m)+'</small><span>'+esc(x.t)+'</span><button class="x" data-act="df" data-id="'+x.id+'" aria-label="Șterge">✕</button></div>'}).join(""):' ')+'</div>'}
+var tmin=25,tleft=1500,tint=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function timerToggle(){if(tint){clearInterval(tint);tint=null;render();return}var end=Date.now()+tleft*1000;tint=setInterval(function(){tleft=Math.max(0,Math.round((end-Date.now())/1000));var el=document.getElementById("tm2");if(el)el.textContent=fmt(tleft);if(!tleft){clearInterval(tint);tint=null;var q=D(today);q.study=(q.study||0)+tmin;save();tleft=tmin*60;render()}},500);render()}
+function timerReset(m){clearInterval(tint);tint=null;tmin=Number(m);tleft=tmin*60;render()}
+function focusBox(d){return'<div class="box"><h3>Focus</h3><div class="sn2" id="tm2">'+fmt(tleft)+'</div><div class="chips" style="margin:10px 0">'+[25,50].map(function(m){return'<button class="chip" data-act="tr" data-v="'+m+'" aria-pressed="'+(tmin===m)+'">'+m+' min</button>'}).join("")+'</div><button class="btn pri" data-act="ts">'+(tint?"Pauză":"Start")+'</button> <button class="btn" data-act="tr" data-v="'+tmin+'">Resetează</button><p class="mut" style="margin:10px 0 0">Azi ai învățat: '+(d.study||0)+' min</p></div>'}
+function sh(d){if(!d||!d.bed||!d.wake)return 0;var a=d.bed.split(":"),b=d.wake.split(":"),m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<=0)m+=1440;return Math.round(m/6)/10}
+function av(a){return a.length?(a.reduce(function(x,y){return x+y},0)/a.length).toFixed(1):"–"}
+function sleepBox(){var v=[],lo=[],hi=[];for(var i=13;i>=0;i--)v.push(sh(g(shift(today,-i))));
+Object.keys(S.days).forEach(function(k){var h=sh(S.days[k]),s=S.days[k].stress;if(h&&s)(h<7?lo:hi).push(s)});
+var f=v.filter(Boolean),w=300/14;
+return'<div class="box" style="margin-top:16px"><h3>Somn</h3><div class="sn2" style="font-size:38px">'+(f.length?av(f)+" h":"–")+'</div><svg viewBox="0 0 300 70" preserveAspectRatio="none" style="width:100%;height:90px" aria-hidden="true">'+v.map(function(x,i){var h=x?Math.min(1,x/10)*60:0;return'<rect x="'+(i*w+2)+'" y="'+(66-h)+'" width="'+(w-4)+'" height="'+h+'" rx="3" fill="'+(x&&x<7?"var(--rose)":"var(--deep)")+'"/>'}).join("")+'</svg><small>Stres după mai puțin de 7h: '+av(lo)+' · după 7h sau mai mult: '+av(hi)+'</small></div>'}
+var rvk=weekOf(today)[0];
+function vRev(){var ks=[0,1,2,3,4,5,6].map(function(i){return shift(rvk,i)}),dn=0,tt=0,st=0,sn=0,ss=0,sl=0,sls=0,rw=0;
+ks.forEach(function(k){var c=cnt(k),d=g(k);dn+=c[0];tt+=c[1];st+=d.study||0;if(d.stress){ss+=d.stress;sn++}var h=sh(d);if(h){sl+=h;sls++}if(d.mood||d.stress)rw++});
+var R=(S.rev||{})[rvk]||{};
+function fl(r,t){return'<label class="f"><span>'+t+'</span><textarea data-r="'+r+'">'+esc(R[r]||"")+'</textarea></label>'}
+function stat(t,v){return'<div class="box" style="text-align:center"><div class="sn2" style="font-size:38px">'+v+'</div><small>'+t+'</small></div>'}
+return'<div class="top" style="margin-top:-8px"><div class="sw"><button class="btn" data-act="rw" data-v="-7" aria-label="Săptămâna anterioară">‹</button><b style="font-weight:500;min-width:190px;text-align:center;align-self:center;font-size:18px">'+lbl(ks[0],{day:"numeric",month:"short"})+' – '+lbl(ks[6],{day:"numeric",month:"short"})+'</b><button class="btn" data-act="rw" data-v="7" aria-label="Săptămâna următoare">›</button></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px">'+stat("taskuri făcute",dn+"/"+tt)+stat("minute învățate",st)+stat("somn mediu",sls?(sl/sls).toFixed(1)+" h":"–")+stat("stres mediu",sn?(ss/sn).toFixed(1):"–")+stat("zile cu rewind",rw+"/7")+'</div><div class="box"><div class="rv3">'+fl("a","Ce a mers bine")+fl("b","Ce vreau să schimb")+fl("c","Focus săptămâna viitoare")+'</div></div>'}
+function vMist(){var l=S.mist||[];return'<div class="box"><h3>Caiet de greșeli</h3> <form class="frm" data-form="mist"><input type="text" name="n" placeholder="Problemă greșită" required maxlength="120" aria-label="Problemă greșită"><button class="btn pri">Adaugă</button></form>'+(l.length?l.map(function(x){return'<div class="row"><input type="checkbox" data-act="mok" data-id="'+x.id+'" '+(x.ok?"checked":"")+' aria-label="Refăcută"><span class="'+(x.ok?"dn":"")+'">'+esc(x.t)+' <small>'+lbl(x.d,{day:"numeric",month:"short"})+'</small></span><button class="x" data-act="mdel" data-id="'+x.id+'" aria-label="Șterge">✕</button></div>'}).join("")+'<small>'+l.filter(function(x){return x.ok}).length+' din '+l.length+' refăcute</small>':'<p class="mut" style="margin-top:12px">Nimic încă.</p>')+'</div>'}
+function vDay(){var k=cur;migF(k);var d=g(k),l=tasksOf(k),dd=S.done[k]||[],c=cnt(k),by={},wa=d.water||0,cups="";
+l.forEach(function(t){(by[t.g]=by[t.g]||{c:t.c,l:[]}).l.push(t)});
+var tl0=Object.keys(by).map(function(n){var o=by[n];return'<div class="gh"><i style="background:'+o.c+'"></i>'+esc(n)+'</div>'+o.l.map(function(t){var on=dd.indexOf(t.id)>-1;return'<div class="row"><input type="checkbox" data-act="tk" data-id="'+t.id+'" '+(on?"checked":"")+' aria-label="Bifează"><span class="'+(on?"dn":"")+'">'+esc(t.t)+'</span>'+(t.x?'<button class="x" data-act="dx" data-id="'+t.id+'" aria-label="Șterge">✕</button>':"")+'</div>'}).join("")}).join("")||'<p class="mut">Nimic planificat.</p>';
+var tl=tlist(l,dd,k);var cd=S.goals.filter(function(x){return x.date&&x.date>=today}).map(function(x){var n=Math.round((fk(x.date)-fk(today))/864e5);return'<small>'+esc(x.n)+': '+n+(n===1?" zi":" zile")+' rămase</small>'}).join("<br>");
+for(var i=1;i<=8;i++)cups+='<button class="'+(i<=wa?"on":"")+'" data-act="w" data-v="'+i+'" aria-label="Paharul '+i+'"></button>';
+var mo=MOODS.map(function(m,i){return'<button class="chip" data-act="mood" data-v="'+m+'" aria-pressed="'+(d.mood===m)+'">'+m+'</button>'}).join(""),sb="";
+for(var s=1;s<=10;s++)sb+='<button class="chip" data-act="st" data-v="'+s+'" aria-pressed="'+(d.stress===s)+'">'+s+'</button>';
+function fi(f,t,p){return'<label class="f"><span>'+t+'</span><input type="text" data-f="'+f+'" value="'+esc(d[f]||"")+'" placeholder="'+p+'"></label>'}
+return(cd?'<p style="margin:-8px 0 14px">'+cd+'</p>':"")+hero()+'<div class="cols d3"><div class="box"><h3>Ziua ta</h3><div class="bar"><i style="width:'+(c[1]?Math.round(c[0]/c[1]*100):0)+'%"></i></div><p class="mut" style="margin:6px 0 0">'+c[0]+' din '+c[1]+' făcute'+(c[1]&&c[0]===c[1]?" ♡ Bravo!":"")+'</p>'+tl+'<form class="frm" data-form="extra"><input type="time" name="tm" aria-label="Ora"><input type="text" name="n" placeholder="Activitate nouă" required maxlength="90" aria-label="Activitate extra"><button class="btn pri">Adaugă</button></form></div>'+
+'<div class="box" id="rewind"><h3>Day rewind ♡</h3><div class="f"><span>Cum te-ai simțit?</span><div class="chips">'+mo+'</div></div><div class="f"><span>Nivel de stres, de la 1 la 10</span><div class="st">'+sb+'</div></div><div class="f"><span>Apă, '+wa+' din 8 pahare</span><div class="cups">'+cups+'</div></div>' +'<div class="f"><span>Somn: <b id="slp" style="font-weight:500">'+(sh(d)?sh(d)+" h":"–")+'</b></span><div class="frm" style="margin:0"><label>Culcare <input type="time" data-f="bed" value="'+(d.bed||"")+'" aria-label="Culcare"></label><label>Trezire <input type="time" data-f="wake" value="'+(d.wake||"")+'" aria-label="Trezire"></label></div></div><label class="f" style="margin:0"><span>Nota ta personală</span><textarea data-f="note" placeholder="Notă">'+esc(d.note||"")+'</textarea></label></div><div class="c3">'+focusBox(d)+foodBox(d)+'</div></div>'}
+function vCal(){var y=cm.getFullYear(),m=cm.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),h="",ss=0,sn=0,dt=0,dtot=0,rw=0;
+WD.forEach(function(x){h+="<b>"+x+"</b>"});for(var i=0;i<off;i++)h+="<i></i>";
+for(var n=1;n<=dim;n++){var k=key(new Date(y,m,n)),d=g(k),c=cnt(k),note=d.note||(d.food&&d.food.length)||d.mic||d.pranz||d.cina||d.gust||d.bauturi;
+if(d.stress){ss+=d.stress;sn++}if(d.mood||d.stress)rw++;if(k<=today){dt+=c[0];dtot+=c[1]}
+h+='<button class="cell'+(k===today?" now":"")+'" data-act="goday" data-v="'+k+'" aria-label="Deschide '+k+'"><b style="font-weight:500">'+n+'</b>'+(d.mood?'<span class="md" style="background:'+MC[MOODS.indexOf(d.mood)]+'"></span>':"")+'<small>'+(c[1]&&(c[0]||k===today)?c[0]+"/"+c[1]+" făcute":"")+'</small><small>'+(sh(d)?sh(d)+"h somn · ":"")+(d.stress?"stres "+d.stress:"")+(d.study?" · "+d.study+" min":"")+'</small><small>'+(note?"✎ notițe":"")+'</small></button>'}
+return'<div class="top" style="margin-top:-8px"><div class="sw"><button class="btn" data-act="cm" data-v="-1" aria-label="Luna anterioară">‹</button><b style="font-weight:500;min-width:150px;text-align:center;align-self:center;font-size:18px">'+cm.toLocaleDateString("ro-RO",{month:"long",year:"numeric"})+'</b><button class="btn" data-act="cm" data-v="1" aria-label="Luna următoare">›</button></div> </div><div class="cal">'+h+'</div><div class="box" style="margin-top:16px"><h3>Luna asta</h3><p class="mut" style="margin:0">'+rw+' zile cu rewind · stres mediu '+(sn?(ss/sn).toFixed(1):"–")+' · '+dt+' din '+dtot+' taskuri făcute până azi</p></div>'+sleepBox()}
+function vGoals(){var wk=weekOf(cur);
+var l=S.goals.map(function(go,i){var done=0,tot=0;wk.forEach(function(k){if(go.days.indexOf(wdi(k))>-1)go.tasks.forEach(function(t){tot++;if((S.done[k]||[]).indexOf(t.id)>-1)done++})});
+var n=go.date&&go.date>=today?Math.round((fk(go.date)-fk(today))/864e5):null;
+return'<div class="goal"><div class="row"><i style="width:12px;height:12px;border-radius:50%;background:'+COLS[i%5]+'"></i><h3 style="flex:1;margin:0">'+esc(go.n)+'</h3><button class="x" data-act="dgoal" data-id="'+go.id+'" aria-label="Șterge obiectivul">✕</button></div>'+(n!==null?'<small>'+n+' zile până la '+lbl(go.date,{day:"numeric",month:"long",year:"numeric"})+'</small>':"")+
+'<div class="f" style="margin:10px 0 6px"><span>Zile</span><div class="chips">'+WDN.map(function(x,j){return'<button class="chip" data-act="gday" data-id="'+go.id+'" data-v="'+j+'" aria-pressed="'+(go.days.indexOf(j)>-1)+'" aria-label="'+x+'">'+WD[j]+'</button>'}).join("")+'</div></div>'+
+go.tasks.map(function(t){return'<div class="row"><span>'+(t.tm?t.tm+" · ":"")+esc(t.t)+'</span><button class="x" data-act="dtask" data-gid="'+go.id+'" data-id="'+t.id+'" aria-label="Șterge pasul">✕</button></div>'}).join("")+
+'<form class="frm" data-form="task" data-gid="'+go.id+'"><input type="time" name="tm" aria-label="Ora"><input type="text" name="n" placeholder="Pas nou" required maxlength="90" aria-label="Pas nou"><button class="btn">Adaugă pas</button></form>'+
+'<div class="bar" style="margin-top:12px"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div><small>Săptămâna asta: '+done+' din '+tot+' pași făcuți</small></div>'}).join("")||'<p class="mut">Niciun obiectiv încă.</p>';
+return'<div class="box"><h3>Obiectivele mele</h3><div class="gl">'+l+'</div><form class="frm" data-form="goal"><input type="text" name="n" placeholder="Obiectiv nou" required maxlength="80" aria-label="Obiectiv"><input type="date" name="d" aria-label="Data (opțional)"><button class="btn pri">Adaugă obiectiv</button></form>'+(S.goals.length?"":'<p><button class="btn" data-act="starter">Pachet de pregătire pentru admitere ✦</button></p>')+' </div>'}
+function vVb(){var h=VB.length?'<div class="mas">'+VB.map(function(p,i){return'<div class="ph"><img src="'+p.s+'" alt="Poză din vision board" data-act="ovo" data-v="'+i+'"><button class="x" data-act="vbdel" data-id="'+p.id+'" aria-label="Șterge poza">✕</button></div>'}).join("")+'</div>':'<label class="drop"><span>+</span>Adaugă poze<input type="file" accept="image/*" multiple data-up hidden></label>';
+return'<div class="bar2"><label class="btn pri">Adaugă poze<input type="file" accept="image/*" multiple data-up hidden></label>'+(VB.length?'<button class="btn" data-act="mot">Mă simt nemotivată ♡</button>':"")+'<small>'+vbMsg+'</small></div>'+h}
+function render(){var j=new Date(2027,0,1);
+document.getElementById("nav").innerHTML='<h1>Daria</h1><div class="lace"></div>'+VIEWS.map(function(v){return'<button data-act="nav" data-v="'+v+'"'+(v===view?' aria-current="page"':"")+'>'+v+'</button>'}).join("")+'<div class="cd">'+(now<j?Math.ceil((j-now)/864e5)+" zile până în 2027":"2027 ✦")+'</div>';
+var t='<div class="top"><h2>'+view+'</h2></div>';
+if(view==="Azi")t='<div class="top"><h2>'+(cur===today?"Azi":lbl(cur,{weekday:"long"}))+'<small>'+lbl(cur,{day:"numeric",month:"long",year:"numeric"})+'</small></h2><div class="sw"><button class="btn" data-act="pd" data-v="-1" aria-label="Ziua anterioară">‹</button><button class="btn" data-act="tod">Azi</button><button class="btn" data-act="pd" data-v="1" aria-label="Ziua următoare">›</button></div></div>';
+document.getElementById("main").innerHTML=t+({"Azi":vDay,Calendar:vCal,Obiective:vGoals,"Vision board":vVb,Coach:vCoach,"Greșeli":vMist,Review:vRev}[view])();
+var cb=document.getElementById("chat");if(cb)cb.scrollTop=cb.scrollHeight;document.getElementById("ov").innerHTML=ovI>=0&&VB[ovI]?'<div class="ov" role="dialog" aria-label="Poză"><img src="'+VB[ovI].s+'" alt="Poză din vision board">'+(ovQ?'<p>'+ovQ+'</p>':"")+'<div class="sw"><button class="btn" data-act="ovp" aria-label="Anterioara">‹</button><button class="btn" data-act="ovx">Închide</button><button class="btn" data-act="ovn" aria-label="Următoarea">›</button></div></div>':""}
+function ntog(a,v){var i=a.indexOf(v);i>-1?a.splice(i,1):a.push(v)}
+function starter(){function m(a){return a.map(function(t){return{id:uid(),t:t}})}
+S.goals.push({id:uid(),n:"Admitere Matematică UniBuc",date:"",days:[0,1,2,3,4,5],tasks:m(["Algebră: 10 probleme","Analiză: un set de exerciții","Geometrie: 5 probleme","Refac problemele greșite"])});
+S.goals.push({id:uid(),n:"Simulare subiect complet",date:"",days:[5],tasks:m(["Un subiect întreg, cronometrat","Corectez și notez greșelile"])});
+S.goals.push({id:uid(),n:"Echilibru și energie",date:"",days:[0,1,2,3,4,5,6],tasks:m(["Somn înainte de 23:00","20 min de mers","Skincare seara"])})}
+function addFiles(fs){Array.prototype.forEach.call(fs,function(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);VB.push({id:uid(),s:c.toDataURL("image/jpeg",.72)});saveVb();render()};im.src=r.result};r.readAsDataURL(f)})}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
+if(a==="nav")view=v;
+else if(a==="pd")cur=shift(cur,Number(v));
+else if(a==="tod")cur=today;
+else if(a==="goday"){cur=v;view="Azi"}
+else if(a==="cm")cm=new Date(cm.getFullYear(),cm.getMonth()+Number(v),1);
+else if(a==="tk")ntog(S.done[cur]=S.done[cur]||[],id);
+else if(a==="dx")S.extra[cur]=(S.extra[cur]||[]).filter(function(x){return x.id!==id});
+else if(a==="mood")D(cur).mood=g(cur).mood===v?"":v;
+else if(a==="st")D(cur).stress=g(cur).stress===Number(v)?0:Number(v);
+else if(a==="w"){var c=g(cur).water||0;D(cur).water=c===Number(v)?c-1:Number(v)}
+else if(a==="gday")S.goals.forEach(function(x){if(x.id===id)ntog(x.days,Number(v))});
+else if(a==="dtask")S.goals.forEach(function(x){if(x.id===b.dataset.gid)x.tasks=x.tasks.filter(function(t){return t.id!==id})});
+else if(a==="dgoal")S.goals=S.goals.filter(function(x){return x.id!==id});
+else if(a==="starter")starter();
+else if(a==="vbdel"){VB=VB.filter(function(p){return p.id!==id});saveVb()}
+else if(a==="ovo"){ovI=Number(v);ovQ=""}
+else if(a==="mot"){ovI=Math.floor(Math.random()*VB.length);ovQ=AFF[Math.floor(Math.random()*AFF.length)]}
+else if(a==="ovn"||a==="ovp"){ovI=(ovI+(a==="ovn"?1:VB.length-1))%VB.length;if(ovQ)ovQ=AFF[Math.floor(Math.random()*AFF.length)]}
+else if(a==="ovx")ovI=-1;
+else if(a==="ask"){ask(v);return}
+else if(a==="nudge"){getNudge();return}
+else if(a==="goc")view="Coach";
+else if(a==="rw")rvk=shift(rvk,Number(v));
+else if(a==="fm")fmeal=v;
+else if(a==="df")D(cur).food=(g(cur).food||[]).filter(function(x){return x.id!==id});
+else if(a==="mok")(S.mist||[]).forEach(function(x){if(x.id===id)x.ok=x.ok?0:1});
+else if(a==="mdel")S.mist=(S.mist||[]).filter(function(x){return x.id!==id});
+else if(a==="ts"){timerToggle();return}
+else if(a==="tr"){timerReset(v);return}
+else if(a==="rev"){var el=document.getElementById("rewind");if(el)el.scrollIntoView({behavior:"smooth"});return}
+else if(a==="cclr"){chat=[];S.chat=[]}
+save();render()});
+document.addEventListener("input",function(e){var rf=e.target.dataset.r;if(rf){((S.rev=S.rev||{})[rvk]=S.rev[rvk]||{})[rf]=e.target.value;save();return}var f=e.target.dataset.f;if(!f)return;D(cur)[f]=e.target.value;save();if(f==="bed"||f==="wake"){var sl=document.getElementById("slp");if(sl)sl.textContent=sh(g(cur))?sh(g(cur))+" h":"–"}});
+document.addEventListener("change",function(e){if(e.target.hasAttribute("data-up")){addFiles(e.target.files);e.target.value=""}});
+document.addEventListener("submit",function(e){var f=e.target.dataset.form;if(!f)return;e.preventDefault();var d=new FormData(e.target),n=(d.get("n")||"").trim();if(!n)return;
+if(f==="chat"){e.target.reset();ask(n);return}if(f==="food"){var q=D(cur);(q.food=q.food||[]).push({id:uid(),m:fmeal||defMeal(),t:n})}if(f==="mist"){(S.mist=S.mist||[]).unshift({id:uid(),t:n,d:today,ok:0})}if(f==="goal")S.goals.push({id:uid(),n:n,date:d.get("d")||"",days:[0,1,2,3,4],tasks:[]});
+if(f==="task")S.goals.forEach(function(x){if(x.id===e.target.dataset.gid)x.tasks.push({id:uid(),t:n,tm:d.get("tm")||""})});
+if(f==="extra")(S.extra[cur]=S.extra[cur]||[]).push({id:uid(),t:n,tm:d.get("tm")||""});
+save();render()});
+render();
+</script>
+</body>
+</html>
